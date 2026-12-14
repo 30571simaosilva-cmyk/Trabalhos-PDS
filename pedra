@@ -1,0 +1,80 @@
+import random
+import time
+
+OPCOES = {"1": "Pedra", "2": "Papel", "3": "Tesoura"}
+REGRAS = {"Pedra": "Tesoura", "Papel": "Pedra", "Tesoura": "Papel"}
+
+def escolher_modo():
+    print("Modo: [1] Livre  [2] Melhor de 3  [3] Melhor de 5")
+    while True:
+        modo = input("Escolha o modo: ").strip()
+        if modo == "1":
+            return None
+        elif modo == "2":
+            return 2
+        elif modo == "3":
+            return 3
+        print("Opcao invalida.")
+
+def obter_jogada():
+    print("\n[1] Pedra   [2] Papel   [3] Tesoura   [0] Sair")
+    while True:
+        escolha = input("Sua jogada: ").strip()
+        if escolha == "0":
+            return None
+        if escolha in OPCOES:
+            return OPCOES[escolha]
+        print("Jogada invalida! Digite 1, 2, 3 ou 0.")
+
+def verificar_vencedor(usuario, pc):
+    if usuario == pc:
+        return "empate"
+    elif REGRAS[usuario] == pc:
+        return "usuario"
+    return "pc"
+
+def exibir_rodada(usuario, pc, resultado):
+    print("Jo... ", end="", flush=True)
+    time.sleep(0.4)
+    print("Ken... ", end="", flush=True)
+    time.sleep(0.4)
+    print("Po!")
+    print(f"Voce: {usuario}  X  PC: {pc}")
+    if resultado == "empate":
+        print("Resultado: EMPATE!")
+    elif resultado == "usuario":
+        print("Resultado: VOCE VENCEU!")
+    else:
+        print("Resultado: PC VENCEU!")
+
+def jogar():
+    print("=================================")
+    print("     PEDRA, PAPEL E TESOURA      ")
+    print("=================================")
+    alvo = escolher_modo()
+    placar = {"usuario": 0, "pc": 0, "empates": 0}
+    rodada = 1
+
+    while True:
+        print(f"\n--- Rodada {rodada} ---")
+        jogada_user = obter_jogada()
+        if jogada_user is None:
+            break
+
+        jogada_pc = random.choice(list(OPCOES.values()))
+        vencedor = verificar_vencedor(jogada_user, jogada_pc)
+        exibir_rodada(jogada_user, jogada_pc, vencedor)
+
+        placar[vencedor if vencedor != "empate" else "empates"] += 1
+        print(f"Placar -> Voce: {placar['usuario']} | PC: {placar['pc']} | Empates: {placar['empates']}")
+
+        if alvo and (placar["usuario"] == alvo or placar["pc"] == alvo):
+            campeao = "VOCE" if placar["usuario"] == alvo else "O PC"
+            print(f"\nFIM DE SERIE! {campeao} VENCEU!")
+            break
+        rodada += 1
+
+    print("\nJogo encerrado.")
+
+if __name__ == "__main__":
+    jogar()
